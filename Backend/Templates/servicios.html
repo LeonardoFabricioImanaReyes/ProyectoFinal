@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Taller Automotriz Drive</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #222;
+        }
+
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        header h1 { margin-bottom: 8px; }
+
+        nav {
+            background-color: #1e3a8a;
+            padding: 15px 40px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        main { padding: 40px; }
+
+        .contenedor {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .cantidad {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: white;
+        }
+
+        tr:hover { background-color: #f1f5f9; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Taller Automotriz Drive</h1>
+        <p>Sistema de gestión del taller</p>
+    </header>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/vehiculos">Vehículos</a>
+        <a href="/servicios">Servicios</a>
+        <a href="#">Ventas</a>
+    </nav>
+
+    <main>
+        <section class="contenedor">
+
+            <h2>Servicios y repuestos</h2>
+
+            <p class="cantidad">
+                Total de registros: {{ servicios|length }}
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio (Bs.)</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for servicio in servicios %}
+                    <tr>
+                        <td>{{ servicio[0] }}</td>
+                        <td>{{ servicio[1] }}</td>
+                        <td>{{ servicio[2] }}</td>
+                        <td>{{ "%.2f"|format(servicio[3]) }}</td>
+                        <td>
+                            {% if servicio[4] is none %}
+                                No aplica
+                            {% else %}
+                                {{ servicio[4] }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Taller Automotriz Drive - Sistema de gestión</p>
+    </footer>
+
+</body>
+</html>
