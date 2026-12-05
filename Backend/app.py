@@ -8,6 +8,11 @@ app = Flask(__name__)
 
 # CONEXIÓN CON POSTGRESQL
 def conectar():
+    database_url = os.getenv("DATABASE_URL")
+
+    if database_url:
+        return psycopg.connect(database_url)
+
     return psycopg.connect(
         host="localhost",
         port="5432",
